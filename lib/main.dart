@@ -27,10 +27,10 @@ class Home extends StatefulWidget{const Home({super.key});@override State<Home> 
 class _HomeState extends State<Home>{String cat='All';
 final cats=['All','Original Stir Fry','Suya Rice','Nimota','Gucci Yam','Half-Caste Combos','Jollof'];
 final menuKey=GlobalKey(); final visitKey=GlobalKey();
-void go(GlobalKey k)=>Scrollable.ensureVisible(k.currentContext!,duration:const Duration(milliseconds:600),curve:Curves.easeInOut);
+void go(GlobalKey k){final ctx=k.currentContext;if(ctx!=null)Scrollable.ensureVisible(ctx,duration:const Duration(milliseconds:600),curve:Curves.easeInOut);}
 @override Widget build(BuildContext context){final w=MediaQuery.of(context).size.width;final cols=w>1000?3:(w>620?2:1);
 final shown=dishes.where((d)=>cat=='All'||d.cat==cat).toList();
-return Scaffold(body:CustomScrollView(physics:const BouncingScrollPhysics(parent:AlwaysScrollableScrollPhysics()),cacheExtent:600,slivers:[
+return Scaffold(body:CustomScrollView(physics:const ClampingScrollPhysics(parent:AlwaysScrollableScrollPhysics()),cacheExtent:1200,slivers:[
 SliverAppBar(pinned:true,backgroundColor:bg.withValues(alpha:.92),elevation:0,
 title:Row(children:[ClipOval(child:Image.asset('assets/logo.png',width:36,height:36,fit:BoxFit.cover,cacheWidth:96)),const SizedBox(width:8),Flexible(child:Text('KOREDE SPAGHETTI',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:w>520?1.5:.5,fontSize:w>520?18:15,color:cream)))]),
 actions:[if(w>560)TextButton(onPressed:()=>go(menuKey),child:const Text('Menu',style:TextStyle(color:cream))),
@@ -53,7 +53,7 @@ FilledButton(style:FilledButton.styleFrom(backgroundColor:orange,padding:const E
 OutlinedButton(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:28,vertical:18)),onPressed:()=>go(menuKey),child:const Text('See the menu',style:TextStyle(fontSize:17))),
 OutlinedButton(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:28,vertical:18)),onPressed:()=>go(visitKey),child:const Text('Find us',style:TextStyle(fontSize:17)))]),
 ]))])),
-SliverToBoxAdapter(child:_Reveal(child:Padding(key:menuKey,padding:const EdgeInsets.fromLTRB(28,56,28,8),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+SliverToBoxAdapter(child:Padding(key:menuKey,padding:const EdgeInsets.fromLTRB(28,56,28,8),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 const Text('THE MENU',style:TextStyle(color:gold,fontWeight:FontWeight.w900,letterSpacing:3)),const SizedBox(height:8),
 const Text('Built around the original.',style:TextStyle(fontSize:40,fontWeight:FontWeight.w900,color:cream)),const SizedBox(height:8),
 const Text('Menu items from Korede Spaghetti on Glovo (checked 15 Dec 2026). Prices shown only where Glovo listed them; others say check the app — in-store prices may differ.',style:TextStyle(color:Color(0xFFCBB79E),fontSize:15)),
@@ -61,7 +61,7 @@ const SizedBox(height:20),
 Wrap(spacing:10,runSpacing:10,children:cats.map((c)=>ChoiceChip(label:Text(c),selected:cat==c,onSelected:(_)=>setState(()=>cat=c),selectedColor:orange,
 labelStyle:TextStyle(color:cat==c?Colors.white:cream,fontWeight:FontWeight.w700),backgroundColor:const Color(0xFF241610),side:BorderSide.none,
 padding:const EdgeInsets.symmetric(horizontal:14,vertical:10))).toList()),
-])))),
+]))),
 SliverPadding(padding:const EdgeInsets.all(28),sliver:SliverGrid.builder(
 gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:cols,crossAxisSpacing:20,mainAxisSpacing:20,mainAxisExtent:cols==1?430:460),
 itemCount:shown.length,itemBuilder:(_,i){final d=shown[i];return RepaintBoundary(child:ClipRRect(borderRadius:BorderRadius.circular(24),
@@ -79,7 +79,7 @@ Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradi
 const Positioned(left:28,bottom:28,right:28,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 Text('From UNILAG packs to a Lagos institution.',style:TextStyle(fontSize:34,fontWeight:FontWeight.w900,color:cream)),SizedBox(height:8),
 Text('Korede Spaghetti grew from serving the UNILAG community into one of Chowdeck’s biggest vendors, with walk-in spots across the mainland.',style:TextStyle(color:Color(0xFFE8D8C4),fontSize:16))]))])))),
-SliverToBoxAdapter(child:_Reveal(child:Padding(key:visitKey,padding:const EdgeInsets.fromLTRB(28,40,28,28),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+SliverToBoxAdapter(child:Padding(key:visitKey,padding:const EdgeInsets.fromLTRB(28,40,28,28),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 const Text('VISIT / ORDER',style:TextStyle(color:gold,fontWeight:FontWeight.w900,letterSpacing:3)),const SizedBox(height:8),
 const Text('Come hungry.',style:TextStyle(fontSize:40,fontWeight:FontWeight.w900,color:cream)),const SizedBox(height:20),
 Wrap(spacing:16,runSpacing:16,children:[
@@ -96,7 +96,7 @@ OutlinedButton.icon(style:OutlinedButton.styleFrom(foregroundColor:cream,side:co
 OutlinedButton.icon(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:24,vertical:16)),onPressed:()=>openUrl(phoneUrl),icon:const Icon(Icons.phone),label:const Text(phoneDisplay))]),
 const SizedBox(height:28),
 const Text('Concept website. Branch addresses: koredespaghetti.com. Phone and hours: Google Maps listing (UNILAG, Amphi Theatre) checked 15 Dec 2026 — confirm before travelling, hours can change on holidays. Menu source: Glovo listing checked 15 Dec 2026. Food photos are cinematic illustrations, not photos of Korede’s actual plates.',style:TextStyle(color:Color(0xFF9A8468),fontSize:13)),
-const SizedBox(height:40)])))),
+const SizedBox(height:40)]))),
 ]));}}
 class _Place extends StatelessWidget{final String t,s;final IconData icon;final String? url,action;const _Place(this.t,this.s,this.icon,this.url,this.action);
 @override Widget build(BuildContext c)=>Container(width:MediaQuery.of(c).size.width<380?MediaQuery.of(c).size.width-56:280,padding:const EdgeInsets.all(22),
@@ -106,9 +106,3 @@ Text(t,style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:cream)
 Text(s,style:const TextStyle(color:Color(0xFFCBB79E),height:1.45)),
 if(url!=null&&action!=null)...[const SizedBox(height:14),TextButton(onPressed:()=>openUrl(url!),style:TextButton.styleFrom(foregroundColor:gold,padding:EdgeInsets.zero),child:Text('$action →',style:const TextStyle(fontWeight:FontWeight.w800)))]]));}
 
-class _Reveal extends StatefulWidget{final Widget child;const _Reveal({required this.child});@override State<_Reveal> createState()=>_RevealState();}
-class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin{late final AnimationController _c=AnimationController(vsync:this,duration:const Duration(milliseconds:450));late final Animation<double> _fade=CurvedAnimation(parent:_c,curve:Curves.easeOut);late final Animation<Offset> _slide=Tween(begin:const Offset(0,.04),end:Offset.zero).animate(CurvedAnimation(parent:_c,curve:Curves.easeOutCubic));bool _shown=false;
-@override void initState(){super.initState();WidgetsBinding.instance.addPostFrameCallback((_)=>_check());}
-@override void dispose(){_c.dispose();super.dispose();}
-void _check(){if(_shown||!mounted)return;final box=context.findRenderObject() as RenderBox?;if(box==null||!box.hasSize)return;if(box.localToGlobal(Offset.zero).dy<MediaQuery.of(context).size.height*.92){_shown=true;_c.forward();}}
-@override Widget build(BuildContext context)=>NotificationListener<ScrollNotification>(onNotification:(n){if(n is ScrollUpdateNotification)_check();return false;},child:RepaintBoundary(child:FadeTransition(opacity:_fade,child:SlideTransition(position:_slide,child:widget.child))));}
