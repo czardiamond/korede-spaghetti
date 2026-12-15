@@ -30,21 +30,21 @@ final menuKey=GlobalKey(); final visitKey=GlobalKey();
 void go(GlobalKey k)=>Scrollable.ensureVisible(k.currentContext!,duration:const Duration(milliseconds:600),curve:Curves.easeInOut);
 @override Widget build(BuildContext context){final w=MediaQuery.of(context).size.width;final cols=w>1000?3:(w>620?2:1);
 final shown=dishes.where((d)=>cat=='All'||d.cat==cat).toList();
-return Scaffold(body:CustomScrollView(slivers:[
+return Scaffold(body:CustomScrollView(physics:const BouncingScrollPhysics(parent:AlwaysScrollableScrollPhysics()),cacheExtent:600,slivers:[
 SliverAppBar(pinned:true,backgroundColor:bg.withValues(alpha:.92),elevation:0,
-title:Row(children:[ClipOval(child:Image.asset('assets/logo.png',width:40,height:40,fit:BoxFit.cover)),const SizedBox(width:10),const Text('KOREDE SPAGHETTI',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:1.5,color:cream))]),
-actions:[TextButton(onPressed:()=>go(menuKey),child:const Text('Menu',style:TextStyle(color:cream))),
-TextButton(onPressed:()=>go(visitKey),child:const Text('Visit',style:TextStyle(color:cream))),
+title:Row(children:[ClipOval(child:Image.asset('assets/logo.png',width:36,height:36,fit:BoxFit.cover,cacheWidth:96)),const SizedBox(width:8),Flexible(child:Text('KOREDE SPAGHETTI',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:w>520?1.5:.5,fontSize:w>520?18:15,color:cream)))]),
+actions:[if(w>560)TextButton(onPressed:()=>go(menuKey),child:const Text('Menu',style:TextStyle(color:cream))),
+if(w>560)TextButton(onPressed:()=>go(visitKey),child:const Text('Visit',style:TextStyle(color:cream))),
 Padding(padding:const EdgeInsets.all(8),child:FilledButton(style:FilledButton.styleFrom(backgroundColor:orange,foregroundColor:Colors.white),onPressed:()=>openUrl(whatsappUrl),child:const Text('Order')))]),
 SliverToBoxAdapter(child:Stack(children:[
-SizedBox(height:w>800?640:520,width:double.infinity,child:Image.asset('assets/food/hero.jpg',fit:BoxFit.cover)),
+SizedBox(height:w>800?640:600,width:double.infinity,child:RepaintBoundary(child:Image.asset('assets/food/hero.jpg',fit:BoxFit.cover,cacheWidth:1200,filterQuality:FilterQuality.medium))),
 Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.centerLeft,end:Alignment.centerRight,colors:[bg.withValues(alpha:.92),bg.withValues(alpha:.25),Colors.transparent])))),
-Positioned(left:28,bottom:44,right:28,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-ClipOval(child:Image.asset('assets/logo.png',width:96,height:96,fit:BoxFit.cover)),const SizedBox(height:16),
+Positioned(left:w>800?28:20,bottom:36,right:w>800?28:20,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+ClipOval(child:Image.asset('assets/logo.png',width:w>800?96:64,height:w>800?96:64,fit:BoxFit.cover,cacheWidth:192)),const SizedBox(height:12),
 Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:6),decoration:BoxDecoration(color:orange,borderRadius:BorderRadius.circular(99)),
-child:const Text('LAGOS • UNILAG • SURULERE • GBAGADA',style:TextStyle(fontWeight:FontWeight.w800,fontSize:12,color:Colors.white))),
+child:const Text('LAGOS • UNILAG • SURULERE • GBAGADA',maxLines:2,style:TextStyle(fontWeight:FontWeight.w800,fontSize:11,height:1.3,color:Colors.white))),
 const SizedBox(height:16),
-Text('The spaghetti\nLagos queues for.',style:TextStyle(fontSize:w>800?72:46,height:1.02,fontWeight:FontWeight.w900,color:cream)),
+Text('The spaghetti\nLagos queues for.',style:TextStyle(fontSize:w>800?72:(w>420?46:38),height:1.05,fontWeight:FontWeight.w900,color:cream)),
 const SizedBox(height:14),
 const Text('Original stir-fry spaghetti, suya rice, Nimota and Gucci yam — hot, loaded, unmistakably Korede.',style:TextStyle(fontSize:18,color:Color(0xFFE8D8C4))),
 const SizedBox(height:22),
@@ -63,18 +63,18 @@ labelStyle:TextStyle(color:cat==c?Colors.white:cream,fontWeight:FontWeight.w700)
 padding:const EdgeInsets.symmetric(horizontal:14,vertical:10))).toList()),
 ])))),
 SliverPadding(padding:const EdgeInsets.all(28),sliver:SliverGrid.builder(
-gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:cols,crossAxisSpacing:20,mainAxisSpacing:20,childAspectRatio:.92),
-itemCount:shown.length,itemBuilder:(_,i){final d=shown[i];return _Reveal(delay:Duration(milliseconds:80*i),child:ClipRRect(borderRadius:BorderRadius.circular(24),
+gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:cols,crossAxisSpacing:20,mainAxisSpacing:20,mainAxisExtent:cols==1?430:460),
+itemCount:shown.length,itemBuilder:(_,i){final d=shown[i];return RepaintBoundary(child:ClipRRect(borderRadius:BorderRadius.circular(24),
 child:ColoredBox(color:const Color(0xFF1E120C),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-Expanded(child:Image.asset(d.img,fit:BoxFit.cover,width:double.infinity)),
+Expanded(child:Image.asset(d.img,fit:BoxFit.cover,width:double.infinity,cacheWidth:700,filterQuality:FilterQuality.medium)),
 Padding(padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 Text(d.cat.toUpperCase(),style:const TextStyle(color:gold,fontSize:11,fontWeight:FontWeight.w900,letterSpacing:2)),const SizedBox(height:6),
-Text(d.name,style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:cream)),const SizedBox(height:6),
-Text(d.desc,style:const TextStyle(color:Color(0xFFCBB79E))),const SizedBox(height:12),
+Text(d.name,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:20,height:1.2,fontWeight:FontWeight.w800,color:cream)),const SizedBox(height:6),
+Text(d.desc,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFCBB79E),height:1.35)),const SizedBox(height:12),
 Text(d.price,style:const TextStyle(color:orange,fontWeight:FontWeight.w900,fontSize:16))]))]))));})),
 SliverToBoxAdapter(child:Padding(padding:const EdgeInsets.symmetric(horizontal:28,vertical:24),
 child:ClipRRect(borderRadius:BorderRadius.circular(28),child:Stack(children:[
-SizedBox(height:380,width:double.infinity,child:Image.asset('assets/food/suya.jpg',fit:BoxFit.cover)),
+SizedBox(height:380,width:double.infinity,child:RepaintBoundary(child:Image.asset('assets/food/suya.jpg',fit:BoxFit.cover,cacheWidth:1000,filterQuality:FilterQuality.medium))),
 Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.bottomCenter,end:Alignment.topCenter,colors:[bg.withValues(alpha:.95),Colors.transparent])))),
 const Positioned(left:28,bottom:28,right:28,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 Text('From UNILAG packs to a Lagos institution.',style:TextStyle(fontSize:34,fontWeight:FontWeight.w900,color:cream)),SizedBox(height:8),
@@ -99,15 +99,16 @@ const Text('Concept website. Branch addresses: koredespaghetti.com. Phone and ho
 const SizedBox(height:40)])))),
 ]));}}
 class _Place extends StatelessWidget{final String t,s;final IconData icon;final String? url,action;const _Place(this.t,this.s,this.icon,this.url,this.action);
-@override Widget build(BuildContext c)=>Container(width:280,padding:const EdgeInsets.all(22),
+@override Widget build(BuildContext c)=>Container(width:MediaQuery.of(c).size.width<380?MediaQuery.of(c).size.width-56:280,padding:const EdgeInsets.all(22),
 decoration:BoxDecoration(color:const Color(0xFF1E120C),borderRadius:BorderRadius.circular(20)),
 child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:orange,size:28),const SizedBox(height:12),
 Text(t,style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:cream)),const SizedBox(height:6),
 Text(s,style:const TextStyle(color:Color(0xFFCBB79E),height:1.45)),
 if(url!=null&&action!=null)...[const SizedBox(height:14),TextButton(onPressed:()=>openUrl(url!),style:TextButton.styleFrom(foregroundColor:gold,padding:EdgeInsets.zero),child:Text('$action →',style:const TextStyle(fontWeight:FontWeight.w800)))]]));}
 
-class _Reveal extends StatefulWidget{final Widget child;final Duration delay;const _Reveal({required this.child,this.delay=Duration.zero});@override State<_Reveal> createState()=>_RevealState();}
-class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin{late final AnimationController _c=AnimationController(vsync:this,duration:const Duration(milliseconds:700));bool _shown=false;
+class _Reveal extends StatefulWidget{final Widget child;const _Reveal({required this.child});@override State<_Reveal> createState()=>_RevealState();}
+class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin{late final AnimationController _c=AnimationController(vsync:this,duration:const Duration(milliseconds:450));late final Animation<double> _fade=CurvedAnimation(parent:_c,curve:Curves.easeOut);late final Animation<Offset> _slide=Tween(begin:const Offset(0,.04),end:Offset.zero).animate(CurvedAnimation(parent:_c,curve:Curves.easeOutCubic));bool _shown=false;
+@override void initState(){super.initState();WidgetsBinding.instance.addPostFrameCallback((_)=>_check());}
 @override void dispose(){_c.dispose();super.dispose();}
-void _check(){if(_shown||!mounted)return;final box=context.findRenderObject() as RenderBox?;if(box==null||!box.hasSize)return;final pos=box.localToGlobal(Offset.zero).dy;final h=MediaQuery.of(context).size.height;if(pos<h*0.92){_shown=true;Future.delayed(widget.delay,(){if(mounted)_c.forward();});}}
-@override Widget build(BuildContext context){WidgetsBinding.instance.addPostFrameCallback((_)=>_check());return NotificationListener<ScrollNotification>(onNotification:(_){_check();return false;},child:AnimatedBuilder(animation:_c,builder:(_,child){final t=Curves.easeOutCubic.transform(_c.value);return Opacity(opacity:t,child:Transform.translate(offset:Offset(0,36*(1-t)),child:child));},child:widget.child));}}
+void _check(){if(_shown||!mounted)return;final box=context.findRenderObject() as RenderBox?;if(box==null||!box.hasSize)return;if(box.localToGlobal(Offset.zero).dy<MediaQuery.of(context).size.height*.92){_shown=true;_c.forward();}}
+@override Widget build(BuildContext context)=>NotificationListener<ScrollNotification>(onNotification:(n){if(n is ScrollUpdateNotification)_check();return false;},child:RepaintBoundary(child:FadeTransition(opacity:_fade,child:SlideTransition(position:_slide,child:widget.child))));}
