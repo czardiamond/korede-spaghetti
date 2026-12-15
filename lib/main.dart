@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+const phoneDisplay='+234 817 813 4554';
+const phoneUrl='tel:+2348178134554';
+const whatsappUrl='https://wa.me/2348178134554?text=Hello%20Korede%20Spaghetti%2C%20I%27d%20like%20to%20order.';
+const mapsUrl='https://www.google.com/maps/place/Korede+Spaghetti/@6.5149816,3.3864743,17z/data=!4m7!3m6!1s0x103b8d6ca82688b1:0xa02a1c36041bffe5!8m2!3d6.5149816!4d3.3864743';
+const chowdeckUrl='https://chowdeck.com/store/unilag/restaurants/korede-spaghetti';
+Future<void> openUrl(String u)=>launchUrl(Uri.parse(u),mode:LaunchMode.externalApplication);
 void main()=>runApp(const KoredeApp());
 const bg=Color(0xFF120B08); const cream=Color(0xFFFFF3E2); const orange=Color(0xFFFF6B1A); const gold=Color(0xFFFFB03A);
 class KoredeApp extends StatelessWidget{const KoredeApp({super.key});
@@ -28,21 +35,22 @@ SliverAppBar(pinned:true,backgroundColor:bg.withValues(alpha:.92),elevation:0,
 title:Row(children:[ClipOval(child:Image.asset('assets/logo.png',width:40,height:40,fit:BoxFit.cover)),const SizedBox(width:10),const Text('KOREDE SPAGHETTI',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:1.5,color:cream))]),
 actions:[TextButton(onPressed:()=>go(menuKey),child:const Text('Menu',style:TextStyle(color:cream))),
 TextButton(onPressed:()=>go(visitKey),child:const Text('Visit',style:TextStyle(color:cream))),
-Padding(padding:const EdgeInsets.all(8),child:FilledButton(style:FilledButton.styleFrom(backgroundColor:orange,foregroundColor:Colors.white),onPressed:()=>go(visitKey),child:const Text('Order')))]),
+Padding(padding:const EdgeInsets.all(8),child:FilledButton(style:FilledButton.styleFrom(backgroundColor:orange,foregroundColor:Colors.white),onPressed:()=>openUrl(whatsappUrl),child:const Text('Order')))]),
 SliverToBoxAdapter(child:Stack(children:[
 SizedBox(height:w>800?640:520,width:double.infinity,child:Image.asset('assets/food/hero.jpg',fit:BoxFit.cover)),
 Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.centerLeft,end:Alignment.centerRight,colors:[bg.withValues(alpha:.92),bg.withValues(alpha:.25),Colors.transparent])))),
 Positioned(left:28,bottom:44,right:28,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 ClipOval(child:Image.asset('assets/logo.png',width:96,height:96,fit:BoxFit.cover)),const SizedBox(height:16),
 Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:6),decoration:BoxDecoration(color:orange,borderRadius:BorderRadius.circular(99)),
-child:const Text('LAGOS • SABO YABA • SURULERE • UNILAG',style:TextStyle(fontWeight:FontWeight.w800,fontSize:12,color:Colors.white))),
+child:const Text('LAGOS • UNILAG • SURULERE • GBAGADA',style:TextStyle(fontWeight:FontWeight.w800,fontSize:12,color:Colors.white))),
 const SizedBox(height:16),
 Text('The spaghetti\nLagos queues for.',style:TextStyle(fontSize:w>800?72:46,height:1.02,fontWeight:FontWeight.w900,color:cream)),
 const SizedBox(height:14),
 const Text('Original stir-fry spaghetti, suya rice, Nimota and Gucci yam — hot, loaded, unmistakably Korede.',style:TextStyle(fontSize:18,color:Color(0xFFE8D8C4))),
 const SizedBox(height:22),
-Wrap(spacing:12,children:[
-FilledButton(style:FilledButton.styleFrom(backgroundColor:orange,padding:const EdgeInsets.symmetric(horizontal:28,vertical:18)),onPressed:()=>go(menuKey),child:const Text('See the menu',style:TextStyle(fontSize:17,fontWeight:FontWeight.w800))),
+Wrap(spacing:12,runSpacing:12,children:[
+FilledButton(style:FilledButton.styleFrom(backgroundColor:orange,padding:const EdgeInsets.symmetric(horizontal:28,vertical:18)),onPressed:()=>openUrl(whatsappUrl),child:const Text('Order on WhatsApp',style:TextStyle(fontSize:17,fontWeight:FontWeight.w800))),
+OutlinedButton(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:28,vertical:18)),onPressed:()=>go(menuKey),child:const Text('See the menu',style:TextStyle(fontSize:17))),
 OutlinedButton(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:28,vertical:18)),onPressed:()=>go(visitKey),child:const Text('Find us',style:TextStyle(fontSize:17)))]),
 ]))])),
 SliverToBoxAdapter(child:_Reveal(child:Padding(key:menuKey,padding:const EdgeInsets.fromLTRB(28,56,28,8),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -74,21 +82,29 @@ Text('Korede Spaghetti grew from serving the UNILAG community into one of Chowde
 SliverToBoxAdapter(child:_Reveal(child:Padding(key:visitKey,padding:const EdgeInsets.fromLTRB(28,40,28,28),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
 const Text('VISIT / ORDER',style:TextStyle(color:gold,fontWeight:FontWeight.w900,letterSpacing:3)),const SizedBox(height:8),
 const Text('Come hungry.',style:TextStyle(fontSize:40,fontWeight:FontWeight.w900,color:cream)),const SizedBox(height:20),
-Wrap(spacing:16,runSpacing:16,children:const[
-_Place('Sabo, Yaba','11 Commercial Avenue, Sabo, Yaba, Lagos'),
-_Place('Surulere','172D Akinrele, Surulere, Lagos'),
-_Place('UNILAG','University of Lagos community'),
-_Place('Delivery','Order on Chowdeck or Glovo — search “Korede Spaghetti”')]),
+Wrap(spacing:16,runSpacing:16,children:[
+_Place('UNILAG Branch','4B Ransome Kuti Road, University of Lagos, Akoka, Lagos',Icons.place,mapsUrl,'Get directions'),
+_Place('Surulere Branch','172B Akerele Street, Surulere, Lagos',Icons.place,'https://www.google.com/maps/search/?api=1&query=Korede+Spaghetti+172B+Akerele+Street+Surulere+Lagos','Get directions'),
+_Place('Gbagada Branch','Saheed Owoyele Street, Ifako, Gbagada, Lagos',Icons.place,'https://www.google.com/maps/search/?api=1&query=Korede+Spaghetti+Saheed+Owoyele+Street+Gbagada+Lagos','Get directions'),
+_Place('Call / WhatsApp',phoneDisplay,Icons.phone,phoneUrl,'Call now'),
+const _Place('Opening hours','Mon–Sat: 12:00 PM – 10:00 PM\nSunday: 12:00 PM – 9:00 PM',Icons.schedule,null,null),
+_Place('Delivery','Order Korede Spaghetti (UNILAG) on Chowdeck',Icons.delivery_dining,chowdeckUrl,'Order on Chowdeck')]),
+const SizedBox(height:24),
+Wrap(spacing:12,runSpacing:12,children:[
+FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:orange,padding:const EdgeInsets.symmetric(horizontal:24,vertical:16)),onPressed:()=>openUrl(whatsappUrl),icon:const Icon(Icons.chat),label:const Text('Order on WhatsApp',style:TextStyle(fontWeight:FontWeight.w800))),
+OutlinedButton.icon(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:24,vertical:16)),onPressed:()=>openUrl(mapsUrl),icon:const Icon(Icons.directions),label:const Text('Directions (UNILAG)')),
+OutlinedButton.icon(style:OutlinedButton.styleFrom(foregroundColor:cream,side:const BorderSide(color:cream),padding:const EdgeInsets.symmetric(horizontal:24,vertical:16)),onPressed:()=>openUrl(phoneUrl),icon:const Icon(Icons.phone),label:const Text(phoneDisplay))]),
 const SizedBox(height:28),
-const Text('Concept website. Menu source: Glovo listing checked 15 Dec 2026. Food photos are cinematic illustrations, not photos of Korede’s actual plates. Confirm prices, hours and availability in-store or in the delivery apps.',style:TextStyle(color:Color(0xFF9A8468),fontSize:13)),
+const Text('Concept website. Branch addresses: koredespaghetti.com. Phone and hours: Google Maps listing (UNILAG, Amphi Theatre) checked 15 Dec 2026 — confirm before travelling, hours can change on holidays. Menu source: Glovo listing checked 15 Dec 2026. Food photos are cinematic illustrations, not photos of Korede’s actual plates.',style:TextStyle(color:Color(0xFF9A8468),fontSize:13)),
 const SizedBox(height:40)])))),
 ]));}}
-class _Place extends StatelessWidget{final String t,s;const _Place(this.t,this.s);
+class _Place extends StatelessWidget{final String t,s;final IconData icon;final String? url,action;const _Place(this.t,this.s,this.icon,this.url,this.action);
 @override Widget build(BuildContext c)=>Container(width:280,padding:const EdgeInsets.all(22),
 decoration:BoxDecoration(color:const Color(0xFF1E120C),borderRadius:BorderRadius.circular(20)),
-child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.place,color:orange,size:28),const SizedBox(height:12),
+child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:orange,size:28),const SizedBox(height:12),
 Text(t,style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:cream)),const SizedBox(height:6),
-Text(s,style:const TextStyle(color:Color(0xFFCBB79E)))]));}
+Text(s,style:const TextStyle(color:Color(0xFFCBB79E),height:1.45)),
+if(url!=null&&action!=null)...[const SizedBox(height:14),TextButton(onPressed:()=>openUrl(url!),style:TextButton.styleFrom(foregroundColor:gold,padding:EdgeInsets.zero),child:Text('$action →',style:const TextStyle(fontWeight:FontWeight.w800)))]]));}
 
 class _Reveal extends StatefulWidget{final Widget child;final Duration delay;const _Reveal({required this.child,this.delay=Duration.zero});@override State<_Reveal> createState()=>_RevealState();}
 class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin{late final AnimationController _c=AnimationController(vsync:this,duration:const Duration(milliseconds:700));bool _shown=false;

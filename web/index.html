@@ -18,7 +18,18 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Korede Spaghetti Lagos — original stir-fry spaghetti, suya rice, Nimota and Gucci yam. UNILAG, Surulere and Gbagada.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html,body{margin:0;height:100%;background:#120B08;color:#FFF3E2;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+    #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 35%,#2A1608 0%,#120B08 70%);z-index:9999;transition:opacity .45s ease}
+    #loading img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 12px 40px rgba(255,107,26,.35)}
+    #loading h1{margin:0;font-size:22px;letter-spacing:3px;font-weight:900}
+    #loading p{margin:0;color:#CBB79E;font-size:14px}
+    .bar{width:180px;height:5px;border-radius:99px;background:#3A2113;overflow:hidden}
+    .bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#FF6B1A,#FFB03A);animation:slide 1.1s ease-in-out infinite alternate}
+    @keyframes slide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+  </style>
 
   <!--
     Uncomment the tag below to lay the app out underneath the parts of the
@@ -45,6 +56,18 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <div id="loading" role="status" aria-label="Loading Korede Spaghetti">
+    <img src="favicon.png" alt="Korede Spaghetti logo">
+    <h1>KOREDE SPAGHETTI</h1>
+    <div class="bar"><i></i></div>
+    <p>Plating your spaghetti…</p>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) { el.style.opacity = '0'; setTimeout(function(){ el.remove(); }, 500); }
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
